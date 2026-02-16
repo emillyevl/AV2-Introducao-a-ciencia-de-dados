@@ -1,0 +1,17 @@
+import altair as alt
+import pandas as pd
+
+# Seu gráfico interativo
+df = pd.DataFrame({
+    'categoria': ['A', 'B', 'C', 'D'],
+    'valor': [10, 25, 15, 30]
+})
+
+chart = alt.Chart(df).mark_bar().encode(
+    x='categoria',
+    y='valor',
+    tooltip=['categoria', 'valor']
+).interactive()  # Hover e zoom
+
+# Salvar como HTML
+chart.save('grafico_altair.html')
